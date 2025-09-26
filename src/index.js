@@ -1,13 +1,32 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import './index.css';
-import App from './App';
 import reportWebVitals from './reportWebVitals';
+import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import VideoList from './components/Videos/VideoList.tsx'
+import VideoForm from './components/Videos/VideoForm.tsx';
+import { ToastContainer } from 'react-toastify';
+
+import 'bootswatch/dist/pulse/bootstrap.css'
+import Navbar from './components/Navbar/Navbar.tsx';
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(
   <React.StrictMode>
-    <App />
+
+    <BrowserRouter>
+      <Navbar />
+      <div className='container p-4'>
+
+        <Routes>
+          <Route exact path='/' Component={VideoList} />
+          <Route path='/new-video' Component={VideoForm} />
+          <Route path='/update/:id' Component={VideoForm} />
+
+        </Routes>
+        <ToastContainer />
+      </div>
+    </BrowserRouter>
   </React.StrictMode>
 );
 
